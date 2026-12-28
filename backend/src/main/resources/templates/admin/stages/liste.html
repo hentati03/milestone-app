@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page('Stages', ~{::contenu}, 'stages')}">
+<body>
+<th:block th:fragment="contenu">
+  <div class="entete">
+    <h1>Stages</h1>
+    <a class="bouton" th:href="@{/admin/stages/nouveau}">Créer un stage</a>
+  </div>
+  <section class="zone">
+    <form class="filtres" method="get">
+      <div class="champ">
+        <label for="statut">Statut</label>
+        <select id="statut" name="statut">
+          <option value="">Tous les statuts</option>
+          <option th:each="s : ${statuts}" th:value="${s.name()}" th:text="${s.libelle}" th:selected="${s == statut}"></option>
+        </select>
+      </div>
+      <label class="case" style="padding-block: 0.625rem">
+        <input type="checkbox" role="switch" name="sansEncadrant" value="true" th:checked="${sansEncadrant}"> Sans encadrant
+      </label>
+      <button class="bouton bouton--discret">Filtrer</button>
+    </form>
+    <p class="vide" th:if="${#lists.isEmpty(stages)}">Aucun stage ne correspond. Changez les filtres ou créez un stage.</p>
+    <div class="defilement" th:unless="${#lists.isEmpty(stages)}">
+      <table>
+        <thead><tr>
+          <th scope="col">Étudiant</th><th scope="col">Sujet</th><th scope="col">Encadrant</th>
+          <th scope="col">Étapes</th><th scope="col" class="nombre">Avancement</th><th scope="col">Statut</th>
+        </tr></thead>
+        <tbody>
+        <tr th:each="s : ${stages}">
+          <td><strong th:text="${s.etudiant()}"></strong><small th:text="${s.filiere()}"></small></td>
+          <td><a th:href="@{/admin/stages/{id}(id=${s.id()})}" th:text="${s.sujet()}"></a><small th:text="${s.entreprise()}"></small></td>
+          <td th:text="${s.encadrant() ?: 'À affecter'}"></td>
+          <td><span th:replace="~{fragments :: progression(${s.etapes()})}"></span></td>
+          <td class="nombre" th:text="${s.progression()} + ' %'"></td>
+          <td th:text="${s.statut().libelle}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</th:block>
+</body>
+</html>

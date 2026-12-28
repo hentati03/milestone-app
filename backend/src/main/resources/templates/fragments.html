@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="champ" th:fragment="champ(nom, libelle, type, aide)">
+  <label th:for="${nom}" th:text="${libelle}">Libellé</label>
+  <input th:type="${type}" th:field="*{__${nom}__}" th:errorclass="invalide"
+         th:attr="aria-describedby=${#fields.hasErrors('__${nom}__') ? nom + '-faute' : null}">
+  <small th:if="${aide}" th:text="${aide}"></small>
+  <p class="faute" th:id="${nom} + '-faute'" th:if="${#fields.hasErrors('__${nom}__')}" th:errors="*{__${nom}__}"></p>
+</div>
+
+<th:block th:fragment="compte(creation)">
+  <div class="rangee">
+    <div th:replace="~{fragments :: champ('prenom', 'Prénom', 'text', null)}"></div>
+    <div th:replace="~{fragments :: champ('nom', 'Nom', 'text', null)}"></div>
+  </div>
+  <div class="rangee">
+    <div th:replace="~{fragments :: champ('email', 'Adresse e-mail', 'email', 'Sert d\'identifiant de connexion.')}"></div>
+    <div class="champ">
+      <label for="motDePasse" th:text="${creation} ? 'Mot de passe initial' : 'Nouveau mot de passe'"></label>
+      <input type="password" id="motDePasse" name="motDePasse" autocomplete="new-password" th:errorclass="invalide" th:field="*{motDePasse}">
+      <small th:text="${creation} ? 'Au moins 8 caractères.' : 'Laissez vide pour garder le mot de passe actuel.'"></small>
+      <p class="faute" th:if="${#fields.hasErrors('motDePasse')}" th:errors="*{motDePasse}"></p>
+    </div>
+  </div>
+</th:block>
+
+<label class="case" th:fragment="actif">
+  <input type="checkbox" role="switch" th:field="*{actif}"> Compte actif (peut se connecter)
+</label>
+
+<span class="bornes-mini" th:fragment="progression(etapes)" role="img"
+      th:with="faites=${#lists.size(etapes.?[statut().name() == 'VALIDEE'])}"
+      th:aria-label="${faites} + ' étapes validées sur ' + ${#lists.size(etapes)}"
+      th:title="${faites} + ' étapes validées sur ' + ${#lists.size(etapes)}">
+  <span class="borne borne--mini" th:each="e : ${etapes}"
+        th:classappend="${e.courante() and e.statut().name() == 'A_FAIRE'} ? 'borne--COURANTE' : 'borne--' + ${e.statut().name()}"></span>
+</span>
+
+<form th:fragment="suppression(url, nom)" th:action="${url}" method="post"
+      th:attr="data-confirmer=|Supprimer ${nom} ? Cette action est définitive.|">
+  <button class="maintenir">Maintenir pour supprimer</button>
+</form>
+</body>
+</html>

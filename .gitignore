@@ -1,0 +1,7 @@
+.env
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# Énoncé du professeur
+Mini-projet-Spring-Boot*.pdf

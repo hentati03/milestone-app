@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page('Entreprises', ~{::contenu}, 'entreprises')}">
+<body>
+<th:block th:fragment="contenu">
+  <div class="entete">
+    <h1>Entreprises</h1>
+    <a class="bouton" th:href="@{/admin/entreprises/nouveau}">Ajouter une entreprise</a>
+  </div>
+  <section class="zone">
+    <form class="filtres" method="get" role="search">
+      <div class="champ">
+        <label for="recherche">Rechercher</label>
+        <input type="search" id="recherche" name="recherche" th:value="${recherche}" placeholder="Nom, secteur, ville">
+      </div>
+      <button class="bouton bouton--discret">Rechercher</button>
+      <a th:unless="${#strings.isEmpty(recherche)}" th:href="@{/admin/entreprises}">Tout afficher</a>
+    </form>
+    <p class="vide" th:if="${#lists.isEmpty(entreprises)}"
+       th:text="${#strings.isEmpty(recherche)} ? 'Ajoutez une première entreprise pour pouvoir y rattacher un stage.' : 'Aucun résultat pour « ' + ${recherche} + ' ».'"></p>
+    <div class="defilement" th:unless="${#lists.isEmpty(entreprises)}">
+      <table>
+        <thead><tr><th scope="col">Entreprise</th><th scope="col">Ville</th><th scope="col">Contact</th><th scope="col"><span hidden>Actions</span></th></tr></thead>
+        <tbody>
+        <tr th:each="e : ${entreprises}">
+          <td><strong th:text="${e.nom()}"></strong><small th:text="${e.secteur()}"></small></td>
+          <td th:text="${e.ville()}"></td>
+          <td><span th:text="${e.contactNom()}"></span><small th:text="${e.email()}"></small></td>
+          <td>
+            <div class="actions">
+              <a th:href="@{/admin/entreprises/{id}(id=${e.id()})}">Modifier</a>
+              <form th:replace="~{fragments :: suppression(@{/admin/entreprises/{id}/suppression(id=${e.id()})}, ${e.nom()})}"></form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: milestone
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: milestone
+      POSTGRES_USER: milestone
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-milestone}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U milestone -d milestone"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/milestone
+      DB_USER: milestone
+      DB_PASSWORD: ${DB_PASSWORD:-milestone}
+      # « demo » remplit une base vide avec des données fictives. Laisser vide pour une base propre.
+      SPRING_PROFILES_ACTIVE: ${MILESTONE_PROFILE-demo}
+      MILESTONE_ADMIN_EMAIL: ${MILESTONE_ADMIN_EMAIL:-}
+      MILESTONE_ADMIN_PASSWORD: ${MILESTONE_ADMIN_PASSWORD:-}
+      TZ: Africa/Tunis
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: ./frontend
+    ports:
+      - "${MILESTONE_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:

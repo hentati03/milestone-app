@@ -1,0 +1,12 @@
+# Base seule, exposée sur 15432, pour lancer le backend et le frontend hors de Docker.
+name: milestone-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: milestone
+      POSTGRES_USER: milestone
+      POSTGRES_PASSWORD: milestone
+    ports:
+      - "127.0.0.1:15432:5432"

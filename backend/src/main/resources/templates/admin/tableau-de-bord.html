@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page('Tableau de bord', ~{::contenu}, 'accueil')}">
+<body>
+<th:block th:fragment="contenu">
+  <div class="entete">
+    <h1>Tableau de bord</h1>
+    <a class="bouton" th:href="@{/admin/stages/nouveau}">Créer un stage</a>
+  </div>
+
+  <section class="zone">
+    <dl class="reperes">
+      <div><dt th:text="${stats.enCours() > 1} ? 'stages en cours' : 'stage en cours'"></dt><dd th:attr="data-compteur=${stats.enCours()}" data-nom="enCours"><span class="hors-ecran" th:text="${stats.enCours()}"></span><span aria-hidden="true" th:text="${stats.enCours()}">0</span></dd></div>
+      <div><dt>d'avancement moyen déclaré</dt><dd th:attr="data-compteur=${stats.progressionMoyenne()}" data-nom="moyenne"><span class="hors-ecran" th:text="${stats.progressionMoyenne()} + ' %'"></span><span aria-hidden="true" th:text="${stats.progressionMoyenne()}">0</span><span aria-hidden="true"> %</span></dd></div>
+      <div><dt th:text="${stats.etapesAValider() > 1} ? 'étapes à valider par les encadrants' : 'étape à valider par un encadrant'"></dt><dd th:attr="data-compteur=${stats.etapesAValider()}" data-nom="etapesAValider"><span class="hors-ecran" th:text="${stats.etapesAValider()}"></span><span aria-hidden="true" th:text="${stats.etapesAValider()}">0</span></dd></div>
+      <div>
+        <dt><a th:href="@{/admin/stages(statut='EN_COURS',sansEncadrant=true)}">sans encadrant</a></dt>
+        <dd th:attr="data-compteur=${stats.sansEncadrant()}" data-nom="sansEncadrant"><span class="hors-ecran" th:text="${stats.sansEncadrant()}"></span><span aria-hidden="true" th:text="${stats.sansEncadrant()}">0</span></dd>
+      </div>
+      <div><dt th:text="${stats.termines() > 1} ? 'stages terminés' : 'stage terminé'"></dt><dd th:attr="data-compteur=${stats.termines()}" data-nom="termines"><span class="hors-ecran" th:text="${stats.termines()}"></span><span aria-hidden="true" th:text="${stats.termines()}">0</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="zone">
+    <h2>Où en sont les stages en cours</h2>
+    <ol class="route" th:style="|--etapes: ${#lists.size(stats.parEtapeCourante())}|">
+      <li th:each="c : ${stats.parEtapeCourante()}">
+        <span class="borne" th:classappend="${c.nombre() > 0} ? 'borne--COURANTE' : 'borne--A_FAIRE'" th:text="${c.nombre()}">0</span>
+        <span class="route__trace"></span>
+        <strong th:text="${c.libelle()}">Étape</strong>
+      </li>
+    </ol>
+  </section>
+
+  <div class="colonnes">
+    <section class="zone" th:each="g : ${ {
+        {'Stages par entreprise', stats.parEntreprise()},
+        {'Stages par filière', stats.parFiliere()},
+        {'Stages en cours par enseignant', stats.parEnseignant()} } }"
+        th:with="lignes=${g[1]}, max=${#lists.isEmpty(g[1]) ? 1 : (g[1][0].nombre() > 0 ? g[1][0].nombre() : 1)}">
+      <h2 th:text="${g[0]}">Répartition</h2>
+      <p class="vide" th:if="${#lists.isEmpty(lignes)}">Les chiffres apparaîtront dès le premier stage créé.</p>
+      <table class="barres" th:unless="${#lists.isEmpty(lignes)}">
+        <tr th:each="c : ${lignes}" th:title="${c.libelle() + ' : ' + c.nombre()}">
+          <td th:text="${c.libelle()}">Libellé</td>
+          <td><span class="barres__trait" th:style="|width: ${c.nombre() * 100 / max}%|"></span></td>
+          <td class="nombre" th:text="${c.nombre()}">0</td>
+        </tr>
+      </table>
+    </section>
+  </div>
+</th:block>
+</body>
+</html>

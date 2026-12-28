@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erreur | Milestone</title>
+  <link rel="stylesheet" th:href="@{/assets/css/milestone.css}">
+</head>
+<body>
+<main class="erreur" th:with="titre=${status == 404 ? 'Page introuvable' : status == 403 ? 'Accès refusé' : status == 409 ? 'Opération refusée' : 'Le serveur a rencontré une erreur'}">
+  <h1 th:text="${titre}">Erreur</h1>
+  <p th:text="${explication ?: (status == 403 ? 'Votre compte ne donne pas accès à cette page.' : status == 404 ? 'Vérifiez l’adresse, ou repartez de l’accueil.' : 'Réessayez dans un instant.')}"></p>
+  <a class="bouton" th:href="@{/login}">Retour à mon espace</a>
+</main>
+</body>
+</html>

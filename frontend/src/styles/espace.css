@@ -1,0 +1,94 @@
+/* Compléments propres à l'interface CSR. La base commune est dans milestone.css. */
+.reussite { color: var(--vert); font-weight: 600; }
+.pile { display: grid; gap: 1.75rem; }
+.zone > .formulaire { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--trait); }
+.zone h2 + .formulaire { margin-top: 1rem; }
+.choix-stage { max-width: 28rem; }
+h3 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+
+.stage-entete { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: start; }
+.stage-entete > div > p { margin: 0.75rem 0 0; max-width: 65ch; color: var(--encre-douce); }
+.reperes-stage { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+.reperes-stage dt { color: var(--encre-douce); font-size: 0.9375rem; }
+.reperes-stage dd { margin: 0; font-weight: 600; }
+.reperes-stage dd > small, .reperes-stage dd > a { display: block; font-weight: 400; font-size: 0.9375rem; }
+.avancement-total { margin: 0; display: grid; justify-items: end; }
+.avancement-total strong { font-size: 4.5rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.avancement-total span { color: var(--encre-douce); }
+.avancement-total strong span { color: inherit; }
+
+.route__etape { width: 100%; padding: 0.5rem 0 0.75rem; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.route li:has(.route__etape) { padding: 0; }
+.route__etape .route__trace { margin-inline: 0; }
+.route__etape strong, .route__etape small { padding-inline: 0.5rem; }
+.route__etape:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.route__etape[aria-pressed="true"] { background: var(--pierre); }
+.route__etape .borne { transform-origin: bottom; transition: --chapeau 0.4s ease-out, transform 0.45s linear(0, 0.6 25%, 1.06 45%, 0.985 70%, 1); }
+.route__etape:active .borne { transform: scale(0.94); transition: --chapeau 0.4s ease-out, transform 0.08s ease-out; }
+.glissement { position: relative; overflow-x: clip; }
+.journal:empty { display: none; }
+.etape-detail { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 3rem; }
+.etape-detail p { margin: 0.25rem 0 0; }
+.etape-detail .fiche { margin-top: 1rem; }
+.etape-detail textarea { min-height: 5rem; }
+
+.choix { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem 1.5rem; }
+.choix legend { font-weight: 600; margin-bottom: 0.375rem; }
+.segments { position: relative; display: inline-flex; padding: 3px; border-radius: 8px; background: #d5dbd9; }
+.segments label { position: relative; padding: 0.4375rem 0.875rem; border-radius: 6px; font-weight: 600; cursor: pointer; transition: color 0.18s; }
+.segments label:has(:checked) { color: var(--blanc); }
+.segments label:has(:focus-visible) { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.segments input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.segments .glisseur { inset-block: 3px; border-radius: 6px; background: var(--encre); }
+
+/* Relève du squelette : --edge est le bord commun aux deux masques. */
+@property --edge { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.releve { display: grid; }
+.releve > * { grid-area: 1 / 1; min-width: 0; }
+.releve__contenu, .releve__squelette { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-content: start; }
+.releve[data-montre][data-pret] { --edge: 115%; transition: --edge 0.7s ease-out; }
+.releve[data-montre] .releve__contenu { mask-image: linear-gradient(100deg, #000 calc(var(--edge) - 15%), transparent var(--edge)); }
+.releve[data-montre] .releve__squelette { mask-image: linear-gradient(100deg, transparent calc(var(--edge) - 15%), #000 var(--edge)); pointer-events: none; }
+.os { display: block; border-radius: 6px; background: linear-gradient(100deg, #d9dfdc 40%, #eef1ef 50%, #d9dfdc 60%) 0 0 / 300% 100%; animation: reflet 1.4s linear infinite; }
+@keyframes reflet { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.ligne-avancement { display: grid; grid-template-columns: 3.75rem 1fr; gap: 0.75rem; }
+.ligne-avancement > strong { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.difficulte { color: var(--encre-douce); }
+.curseur__titre { display: flex; justify-content: space-between; font-weight: 600; }
+.curseur.elastic-slider { width: 100%; }
+
+.etudiants { list-style: none; margin: 0; padding: 0; background: var(--blanc); border-radius: 6px; }
+.etudiant {
+  position: relative; display: grid; align-items: center; gap: 0.5rem 2rem; padding: 1.25rem 1.5rem;
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 1fr) 4rem; border-left: 6px solid transparent;
+}
+.etudiant + .etudiant { border-top: 1px solid var(--trait); }
+.etudiant--attente { border-left-color: var(--bleu); }
+.etudiant p { margin: 0; color: var(--encre-douce); }
+.etudiant p strong { display: block; color: var(--encre); }
+.etudiant h2 a { text-decoration: none; }
+.etudiant { transition: background-color 0.15s; }
+.etudiant:active { background: #f3f6f4; }
+.etudiant h2 a::after { content: ""; position: absolute; inset: 0; }
+.etudiant:hover h2 a { text-decoration: underline; }
+.etudiant .etudiant__progression { font-weight: 800; font-size: 1.25rem; color: var(--encre); text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 48rem) {
+  .stage-entete { grid-template-columns: 1fr; }
+  .avancement-total { justify-items: start; }
+  .avancement-total strong { font-size: 3rem; }
+  .route li:has(.route__etape) { display: block; }
+  .route__etape { display: grid; grid-template-columns: 3.25rem 1fr; column-gap: 1rem; align-items: center; text-align: left; padding: 0.5rem; }
+  .route__etape .borne { grid-row: span 2; }
+  .route__etape strong, .route__etape small { padding: 0; }
+  .etudiant { grid-template-columns: 1fr auto; }
+  .etudiant > div { grid-column: 1 / -1; }
+  .etudiant .etudiant__progression { grid-column: 2; grid-row: 2 / span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route__etape:active .borne, .etapes-accueil__borne .borne { transform: none !important; }
+  .os { animation: none; }
+  .releve[data-montre][data-pret] { transition-duration: 0.01ms; }
+}

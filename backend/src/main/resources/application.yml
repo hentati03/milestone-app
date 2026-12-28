@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: milestone
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:15432/milestone}
+    username: ${DB_USER:milestone}
+    password: ${DB_PASSWORD:milestone}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  web:
+    locale: fr
+    locale-resolver: fixed
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8081}
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+milestone:
+  # Compte administrateur créé au premier démarrage si la base n'en contient aucun.
+  admin:
+    email: ${MILESTONE_ADMIN_EMAIL:}
+    mot-de-passe: ${MILESTONE_ADMIN_PASSWORD:}
+  # Étapes créées automatiquement pour chaque nouveau stage, dans cet ordre.
+  plan-suivi:
+    etapes:
+      - libelle: Cadrage du sujet
+        description: Sujet, objectifs et planning validés avec l'entreprise.
+      - libelle: Analyse et conception
+        description: Besoins, architecture et modélisation de la solution.
+      - libelle: Réalisation
+        description: Développement ou mise en œuvre de la solution.
+      - libelle: Rapport de stage
+        description: Rapport complet transmis à l'encadrant.
+      - libelle: Soutenance
+        description: Présentation prête et soutenance effectuée.

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page(${id == null ? 'Ajouter une entreprise' : 'Modifier une entreprise'}, ~{::contenu}, 'entreprises')}">
+<body>
+<th:block th:fragment="contenu">
+  <h1 th:text="${id == null ? 'Ajouter une entreprise' : 'Modifier une entreprise'}">Formulaire</h1>
+  <section class="zone">
+    <form class="formulaire" method="post" novalidate th:object="${form}"
+          th:action="${id == null} ? @{/admin/entreprises} : @{/admin/entreprises/{id}(id=${id})}">
+      <p class="faute" role="alert" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+      <div class="rangee">
+        <div th:replace="~{fragments :: champ('nom', 'Nom', 'text', null)}"></div>
+        <div th:replace="~{fragments :: champ('secteur', 'Secteur', 'text', null)}"></div>
+      </div>
+      <div class="rangee">
+        <div th:replace="~{fragments :: champ('ville', 'Ville', 'text', null)}"></div>
+        <div th:replace="~{fragments :: champ('adresse', 'Adresse (facultatif)', 'text', null)}"></div>
+      </div>
+      <div class="rangee">
+        <div th:replace="~{fragments :: champ('contactNom', 'Contact (facultatif)', 'text', null)}"></div>
+        <div th:replace="~{fragments :: champ('email', 'E-mail du contact (facultatif)', 'email', null)}"></div>
+        <div th:replace="~{fragments :: champ('telephone', 'Téléphone (facultatif)', 'tel', null)}"></div>
+      </div>
+      <div class="actions">
+        <button class="bouton" th:text="${id == null ? 'Ajouter l’entreprise' : 'Enregistrer les modifications'}">Enregistrer</button>
+        <a th:href="@{/admin/entreprises}">Revenir à la liste</a>
+      </div>
+    </form>
+  </section>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="page(titre, contenu, section)">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titre} + ' | Milestone'">Milestone</title>
+  <link rel="stylesheet" th:href="@{/assets/css/milestone.css}">
+  <script type="module" th:src="@{/assets/js/admin.js}"></script>
+</head>
+<body>
+<div class="bandeau" aria-hidden="true"></div>
+<header class="verre-nav verre-nav--large">
+  <a class="marque" th:href="@{/admin}">Milestone</a>
+  <nav class="onglets" aria-label="Administration">
+    <span class="glisseur" aria-hidden="true"></span>
+    <a data-onglet th:href="@{/admin}" th:attr="aria-current=${section == 'accueil' ? 'page' : null}">Tableau de bord</a>
+    <a data-onglet th:href="@{/admin/stages}" th:attr="aria-current=${section == 'stages' ? 'page' : null}">Stages</a>
+    <a data-onglet th:href="@{/admin/etudiants}" th:attr="aria-current=${section == 'etudiants' ? 'page' : null}">Étudiants</a>
+    <a data-onglet th:href="@{/admin/enseignants}" th:attr="aria-current=${section == 'enseignants' ? 'page' : null}">Enseignants</a>
+    <a data-onglet th:href="@{/admin/entreprises}" th:attr="aria-current=${section == 'entreprises' ? 'page' : null}">Entreprises</a>
+  </nav>
+  <div class="compte">
+    <span sec:authentication="principal.nomComplet">Administrateur</span>
+    <form th:action="@{/logout}" method="post"><button class="deconnexion">Se déconnecter</button></form>
+  </div>
+</header>
+<main class="page">
+  <p class="message" role="status" th:if="${succes}" th:text="${succes}"></p>
+  <p class="message message--erreur" role="alert" th:if="${erreur}" th:text="${erreur}"></p>
+  <th:block th:replace="${contenu}"/>
+</main>
+</body>
+</html>

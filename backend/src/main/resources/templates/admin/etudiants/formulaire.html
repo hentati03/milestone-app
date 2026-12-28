@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page(${id == null ? 'Ajouter un étudiant' : 'Modifier un étudiant'}, ~{::contenu}, 'etudiants')}">
+<body>
+<th:block th:fragment="contenu">
+  <h1 th:text="${id == null ? 'Ajouter un étudiant' : 'Modifier un étudiant'}">Formulaire</h1>
+  <section class="zone">
+    <form class="formulaire" method="post" novalidate th:object="${form}"
+          th:action="${id == null} ? @{/admin/etudiants} : @{/admin/etudiants/{id}(id=${id})}">
+      <p class="faute" role="alert" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+      <th:block th:replace="~{fragments :: compte(${id == null})}"/>
+      <div class="rangee">
+        <div th:replace="~{fragments :: champ('matricule', 'Matricule', 'text', null)}"></div>
+        <div th:replace="~{fragments :: champ('niveau', 'Niveau', 'text', 'Exemple : 3e année')}"></div>
+      </div>
+      <div th:replace="~{fragments :: champ('filiere', 'Filière', 'text', null)}"></div>
+      <label th:replace="~{fragments :: actif}"></label>
+      <div class="actions">
+        <button class="bouton" th:text="${id == null ? 'Ajouter l’étudiant' : 'Enregistrer les modifications'}">Enregistrer</button>
+        <a th:href="@{/admin/etudiants}">Revenir à la liste</a>
+      </div>
+    </form>
+  </section>
+</th:block>
+</body>
+</html>

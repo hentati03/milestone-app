@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page('Étudiants', ~{::contenu}, 'etudiants')}">
+<body>
+<th:block th:fragment="contenu">
+  <div class="entete">
+    <h1>Étudiants</h1>
+    <a class="bouton" th:href="@{/admin/etudiants/nouveau}">Ajouter un étudiant</a>
+  </div>
+  <section class="zone">
+    <form class="filtres" method="get" role="search">
+      <div class="champ">
+        <label for="recherche">Rechercher</label>
+        <input type="search" id="recherche" name="recherche" th:value="${recherche}" placeholder="Nom, matricule, filière">
+      </div>
+      <button class="bouton bouton--discret">Rechercher</button>
+      <a th:unless="${#strings.isEmpty(recherche)}" th:href="@{/admin/etudiants}">Tout afficher</a>
+    </form>
+    <p class="vide" th:if="${#lists.isEmpty(etudiants)}"
+       th:text="${#strings.isEmpty(recherche)} ? 'Ajoutez un premier étudiant pour pouvoir lui créer un stage.' : 'Aucun résultat pour « ' + ${recherche} + ' ».'"></p>
+    <div class="defilement" th:unless="${#lists.isEmpty(etudiants)}">
+      <table>
+        <thead><tr><th scope="col">Nom</th><th scope="col">Matricule</th><th scope="col">Filière</th><th scope="col">Compte</th><th scope="col"><span hidden>Actions</span></th></tr></thead>
+        <tbody>
+        <tr th:each="e : ${etudiants}">
+          <td><strong th:text="${e.nomComplet()}"></strong><small th:text="${e.email()}"></small></td>
+          <td th:text="${e.matricule()}"></td>
+          <td><span th:text="${e.filiere()}"></span><small th:text="${e.niveau()}"></small></td>
+          <td><span th:text="${e.actif()} ? 'Actif' : 'Désactivé'"></span></td>
+          <td>
+            <div class="actions">
+              <a th:href="@{/admin/etudiants/{id}(id=${e.id()})}">Modifier</a>
+              <form th:replace="~{fragments :: suppression(@{/admin/etudiants/{id}/suppression(id=${e.id()})}, ${e.nomComplet()})}"></form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</th:block>
+</body>
+</html>

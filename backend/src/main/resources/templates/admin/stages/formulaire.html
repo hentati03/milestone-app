@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page(${id == null ? 'Créer un stage' : 'Modifier un stage'}, ~{::contenu}, 'stages')}">
+<body>
+<th:block th:fragment="contenu">
+  <h1 th:text="${id == null ? 'Créer un stage' : 'Modifier un stage'}">Formulaire</h1>
+  <section class="zone">
+    <form class="formulaire" method="post" novalidate th:object="${form}"
+          th:action="${id == null} ? @{/admin/stages} : @{/admin/stages/{id}(id=${id})}">
+      <p class="faute" role="alert" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+      <div th:replace="~{fragments :: champ('sujet', 'Sujet', 'text', null)}"></div>
+      <div class="champ">
+        <label for="description">Description (facultatif)</label>
+        <textarea th:field="*{description}" th:errorclass="invalide"></textarea>
+        <p class="faute" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+      </div>
+      <div class="rangee">
+        <div th:replace="~{fragments :: champ('dateDebut', 'Date de début', 'date', null)}"></div>
+        <div th:replace="~{fragments :: champ('dateFin', 'Date de fin', 'date', null)}"></div>
+      </div>
+      <div class="rangee">
+        <th:block th:if="${id == null}"><div class="champ">
+          <label for="etudiantId">Étudiant</label>
+          <select th:field="*{etudiantId}" th:errorclass="invalide">
+            <option value="">Choisir un étudiant</option>
+            <option th:each="e : ${etudiants}" th:value="${e.id()}" th:text="${e.nomComplet() + ' (' + e.matricule() + ')'}"></option>
+          </select>
+          <p class="faute" th:if="${#fields.hasErrors('etudiantId')}" th:errors="*{etudiantId}"></p>
+          <small>Seuls les étudiants sans stage en cours sont proposés.</small>
+        </div></th:block>
+        <div class="champ" th:unless="${id == null}">
+          <input type="hidden" th:field="*{etudiantId}">
+          <strong>Étudiant</strong>
+          <span th:text="${stage.etudiant().nom()}"></span>
+        </div>
+        <div class="champ">
+          <label for="entrepriseId">Entreprise</label>
+          <select th:field="*{entrepriseId}" th:errorclass="invalide">
+            <option value="">Choisir une entreprise</option>
+            <option th:each="e : ${entreprises}" th:value="${e.id()}" th:text="${e.nom() + ', ' + e.ville()}"></option>
+          </select>
+          <p class="faute" th:if="${#fields.hasErrors('entrepriseId')}" th:errors="*{entrepriseId}"></p>
+        </div>
+      </div>
+      <div class="champ">
+          <label for="enseignantId">Enseignant encadrant (facultatif)</label>
+          <select th:field="*{enseignantId}" th:errorclass="invalide">
+            <option value="">Affecter plus tard</option>
+            <option th:each="e : ${enseignants}" th:value="${e.id()}" th:text="${e.nomComplet() + ', ' + e.departement()}"></option>
+          </select>
+          <p class="faute" th:if="${#fields.hasErrors('enseignantId')}" th:errors="*{enseignantId}"></p>
+        </div>
+      <div class="actions">
+        <button class="bouton" th:text="${id == null ? 'Créer le stage' : 'Enregistrer les modifications'}">Enregistrer</button>
+        <a th:href="@{/admin/stages}">Revenir à la liste</a>
+      </div>
+    </form>
+  </section>
+</th:block>
+</body>
+</html>

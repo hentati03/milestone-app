@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{gabarit :: page(${stage.sujet()}, ~{::contenu}, 'stages')}">
+<body>
+<th:block th:fragment="contenu">
+  <th:block th:with="ouvert=${stage.statut().name() == 'EN_COURS'}">
+  <div class="entete">
+    <div>
+      <h1 th:text="${stage.sujet()}">Sujet</h1>
+      <p><span th:text="${stage.etudiant().nom()}"></span> chez <span th:text="${stage.entreprise().nom()}"></span>,
+        du <span th:text="${#temporals.format(stage.dateDebut(), 'd MMMM yyyy')}"></span>
+        au <span th:text="${#temporals.format(stage.dateFin(), 'd MMMM yyyy')}"></span>.
+        <strong th:text="${stage.statut().libelle}"></strong>, avancement déclaré : <strong th:text="${stage.progression()} + ' %'"></strong>.</p>
+    </div>
+    <div class="actions" th:if="${ouvert}">
+      <a class="bouton bouton--discret" th:href="@{/admin/stages/{id}/modification(id=${stage.id()})}">Modifier le stage</a>
+      <form th:action="@{/admin/stages/{id}/annulation(id=${stage.id()})}" method="post"
+            data-confirmer="Annuler ce stage ? Le suivi ne pourra plus être modifié.">
+        <button class="maintenir">Maintenir pour annuler le stage</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="zone">
+    <h2>Étapes</h2>
+    <ol class="route" th:style="|--etapes: ${#lists.size(stage.etapes())}|">
+      <li th:each="e : ${stage.etapes()}" th:with="active=${e.courante() and e.statut().name() == 'A_FAIRE'}">
+        <span class="borne" th:classappend="${active} ? 'borne--COURANTE' : 'borne--' + ${e.statut().name()}" th:text="${e.ordre()}">1</span>
+        <span class="route__trace"></span>
+        <strong th:text="${e.libelle()}">Étape</strong>
+        <small th:text="${active} ? 'En cours' : ${e.statut().libelle}">Statut</small>
+      </li>
+    </ol>
+  </section>
+
+  <div class="colonnes">
+    <section class="zone">
+      <h2>Encadrant</h2>
+      <p th:if="${stage.encadrant() != null}"><strong th:text="${stage.encadrant().nom()}"></strong>, <span th:text="${stage.encadrant().precision()}"></span></p>
+      <p class="vide" th:if="${stage.encadrant() == null}">Aucun enseignant n'est affecté à cet étudiant.</p>
+      <form class="filtres" method="post" th:if="${ouvert}" th:action="@{/admin/stages/{id}/encadrant(id=${stage.id()})}">
+        <div class="champ">
+          <label for="enseignantId">Enseignant</label>
+          <select id="enseignantId" name="enseignantId">
+            <option value="">Aucun encadrant</option>
+            <option th:each="e : ${enseignants}" th:value="${e.id()}" th:text="${e.nomComplet() + ', ' + e.departement()}"
+                    th:selected="${stage.encadrant() != null and stage.encadrant().id() == e.id()}"></option>
+          </select>
+        </div>
+        <button class="bouton">Affecter</button>
+      </form>
+    </section>
+
+    <section class="zone">
+      <h2>Fiche du stage</h2>
+      <dl class="fiche">
+        <div th:if="${stage.description() != null}"><dt>Description</dt><dd th:text="${stage.description()}"></dd></div>
+        <div><dt>Étudiant</dt><dd th:text="${stage.etudiant().precision() + ', ' + stage.etudiant().email()}"></dd></div>
+        <div><dt>Entreprise</dt><dd th:text="${stage.entreprise().precision()}"></dd></div>
+        <div><dt>Suivi</dt><dd th:text="|${#lists.size(stage.reunions())} réunion(s), ${#lists.size(stage.observations())} observation(s), ${#lists.size(stage.livrables())} livrable(s)|"></dd></div>
+      </dl>
+    </section>
+
+    <section class="zone">
+      <h2>Derniers avancements</h2>
+      <p class="vide" th:if="${#lists.isEmpty(stage.avancements())}">L'étudiant n'a encore rien déclaré.</p>
+      <ul class="journal">
+        <li th:each="a, i : ${stage.avancements()}" th:if="${i.index < 3}">
+          <small th:text="${a.pourcentage() + ' %, le ' + #temporals.format(a.declareLe(), 'd MMMM yyyy')}"></small>
+          <p th:text="${a.travaux()}"></p>
+        </li>
+      </ul>
+    </section>
+  </div>
+  </th:block>
+</th:block>
+</body>
+</html>

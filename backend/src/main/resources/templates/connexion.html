@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion | Milestone</title>
+  <link rel="stylesheet" th:href="@{/assets/css/milestone.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/connexion.css}">
+  <script type="module" th:src="@{/assets/js/connexion.js}"></script>
+</head>
+<body>
+<header class="verre-nav">
+  <a class="marque" href="/">Milestone</a>
+  <nav class="onglets" aria-label="Site">
+    <span class="glisseur" aria-hidden="true"></span>
+    <a data-onglet href="/#etapes">Étapes</a>
+    <a data-onglet href="/#espaces">Espaces</a>
+    <a data-onglet href="/a-propos">À propos</a>
+    <a data-onglet th:href="@{/login}" aria-current="page">Mon espace</a>
+  </nav>
+</header>
+<main class="connexion">
+  <canvas aria-hidden="true"></canvas>
+  <div class="connexion__carte">
+    <h1>Se connecter</h1>
+    <form th:action="@{/login}" method="post">
+      <p class="message message--erreur" role="alert" th:if="${param.error}">E-mail ou mot de passe incorrect, ou compte désactivé.</p>
+      <p class="message" role="status" th:if="${param.logout}">Vous êtes déconnecté.</p>
+      <div class="champ">
+        <label for="username">Adresse e-mail</label>
+        <input type="email" id="username" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="champ">
+        <label for="password">Mot de passe</label>
+        <span class="champ__secret">
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="oeil" aria-label="Afficher le mot de passe" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="oeil__barre" pathLength="1" d="M4 3.5l16 17"/></svg>
+          </button>
+        </span>
+      </div>
+      <button class="bouton">Se connecter</button>
+    </form>
+    <p class="connexion__aide">Votre compte est créé par l’administration pédagogique.</p>
+  </div>
+</main>
+</body>
+</html>

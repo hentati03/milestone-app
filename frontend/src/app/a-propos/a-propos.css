@@ -1,0 +1,20 @@
+.mur {
+  min-height: min(38rem, 82svh); display: grid; align-content: end; gap: 1.25rem;
+  padding: 9rem max(1.5rem, calc((100vw - 73rem) / 2)) 3.5rem;
+  background: var(--route) url("/briques.webp") 0 30% / cover; color: var(--blanc);
+}
+.mur h1 { max-width: 12ch; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.98; }
+.mur p { margin: 0; max-width: 44ch; font-size: 1.1875rem; font-weight: 500; }
+
+.trajet { display: grid; gap: 2rem; }
+.trajet h3 { font-size: 1.375rem; font-weight: 800; margin-bottom: 1.25rem; }
+.trajet .route li strong { font-size: 1.0625rem; }
+.trajet .route li small { display: block; margin-top: 0.25rem; }
+
+.projet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 4rem; align-items: start; }
+.projet p { max-width: 48ch; margin: 0.75rem 0 1.75rem; font-size: 1.125rem; }
+.projet__acces { padding: 0.875rem 1.5rem; }
+.techniques { margin: 0; }
+.techniques > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--trait); }
+.techniques dt { font-weight: 700; }
+.techniques dd { margin: 0; }

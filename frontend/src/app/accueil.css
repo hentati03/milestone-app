@@ -1,0 +1,72 @@
+html { scroll-behavior: smooth; }
+
+.hero { position: relative; min-height: 100svh; overflow: hidden; color: var(--encre); }
+.scene { position: absolute; inset: 0; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.name {
+  position: absolute; inset-inline: 0; top: 28%; margin: 0; text-align: center; white-space: nowrap;
+  font-size: 22.5vw; font-weight: 900; letter-spacing: -0.055em; line-height: 0.85; color: var(--encre);
+}
+
+.hero__carte {
+  background: rgb(22 40 58 / 0.86); color: var(--blanc);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 6px;
+}
+.hero :focus-visible { outline-color: var(--encre); }
+.hero__coin { position: absolute; top: 1.75rem; left: 1.75rem; margin: 0; font-size: 0.9375rem; font-weight: 500; }
+.hero__coin--droite { left: auto; right: 1.75rem; }
+
+.hero__carte { position: absolute; left: 1.75rem; bottom: 3rem; width: 19rem; padding: 1.125rem 1.25rem; }
+.hero__carte strong { font-size: 1.25rem; }
+.hero__carte p { margin: 0.375rem 0 0; }
+
+@keyframes push { to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scene {
+      transform-origin: 50% 60%;
+      animation: push linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 100svh;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.accueil { max-width: 76rem; margin: 0 auto; padding: 6rem 1.5rem; display: grid; gap: 6rem; }
+.accueil section { scroll-margin-top: 6.5rem; }
+.accueil h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 900; letter-spacing: -0.03em; }
+.accueil section > p { max-width: 60ch; margin: 0.75rem 0 2rem; font-size: 1.125rem; }
+.etapes-accueil { font-family: inherit; color: var(--encre); }
+.etapes-accueil h3 { font-size: 1.75rem; font-weight: 800; }
+/* La piste du Stepper devient la route : bornes posées dessus, sans curseur glissant. */
+.etapes-accueil .stepper__track { padding: 0 0 1rem; gap: 0; border-radius: 0; background: linear-gradient(90deg, var(--blanc) 55%, transparent 0) 0 calc(100% - 0.4375rem) / 1.5rem 2px repeat-x, linear-gradient(var(--route), var(--route)) 0 100% / 100% 1rem no-repeat; }
+.etapes-accueil .stepper__glider { display: none; }
+.etapes-accueil .stepper__segment { height: auto; padding: 0; color: var(--encre); }
+.etapes-accueil .stepper__body { margin-top: 1.5rem; }
+.etapes-accueil__borne { display: grid; padding: 0.25rem 0.25rem 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.etapes-accueil__borne .borne { width: 4.25rem; height: 5.5rem; border-radius: 2.125rem 2.125rem 4px 4px; font-size: 1.75rem; padding-bottom: 0.625rem; }
+.etapes-accueil__borne .borne { transform-origin: bottom; transition: --chapeau 0.4s ease-out, transform 0.45s linear(0, 0.6 25%, 1.06 45%, 0.985 70%, 1); }
+@media (hover: hover) and (pointer: fine) { .etapes-accueil__borne:hover .borne { transform: translateY(-3px); } }
+.etapes-accueil__borne:active .borne { transform: scale(0.94); transition: --chapeau 0.4s ease-out, transform 0.08s ease-out; }
+.roles { margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem 3rem; }
+.roles dt, .espaces dt { font-weight: 700; }
+.roles dd, .espaces dd { margin: 0.25rem 0 0; max-width: 50ch; }
+.espaces { margin: 2rem 0 0; display: grid; gap: 0; }
+.espaces > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0.25rem 2rem; padding: 1.25rem 0; border-top: 2px solid var(--encre); }
+.espaces dt { font-size: 1.375rem; font-weight: 800; }
+.espaces dd { margin: 0; font-size: 1.125rem; }
+.pied { padding: 1.5rem; text-align: center; color: var(--encre-douce); }
+
+@media (min-width: 48.01rem) and (min-aspect-ratio: 9 / 4) { .name { top: 14%; } }
+
+@media (max-width: 48rem) {
+  .layer { object-position: 27% 0; }
+  .name { top: 38%; font-size: 23vw; }
+  .hero__coin { top: 5.25rem; left: 1.25rem; max-width: 10rem; line-height: 1.3; }
+  .hero__coin--droite { left: auto; right: 1.25rem; text-align: right; }
+  .hero__carte { left: 1.25rem; right: 1.25rem; bottom: 2.5rem; width: auto; }
+  .accueil { padding-block: 4rem; gap: 4rem; }
+  .etapes-accueil__borne .borne { width: 2.75rem; height: 3.625rem; border-radius: 1.375rem 1.375rem 3px 3px; font-size: 1.125rem; padding-bottom: 0.375rem; }
+  .espaces > div { grid-template-columns: 1fr; }
+}
