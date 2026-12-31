@@ -1,46 +1,46 @@
 # Milestone, frontend
 
-Next.js 16 et React 19 : accueil, page à propos, espaces enseignant et étudiant. Les données viennent de l'API du backend.
+Next.js 16 and React 19: home page, about page, teacher and student spaces. The data comes from the backend API.
 
-## Prérequis
+## Prerequisites
 
 - Node.js 22 (`node -v`)
-- Le [backend](../backend/README.md) lancé sur le port 8081
+- The [backend](../backend/README.md) running on port 8081
 
-## Lancer en local
+## Run locally
 
-Toutes les commandes partent du dossier `frontend`.
+Run all commands from the `frontend` folder.
 
-**1. Installer les dépendances** (la première fois, ou quand `package.json` change)
+**1. Install the dependencies** (the first time, or when `package.json` changes)
 
 ```powershell
 npm install
 ```
 
-**2. Démarrer Next.js**
+**2. Start Next.js**
 
 ```powershell
 npm run dev
 ```
 
-**3. Ouvrir** http://localhost:3000. Les modifications du code s'affichent sans recharger la page.
+**3. Open** http://localhost:3000. Code changes appear without reloading the page.
 
-**Arrêter** : `Ctrl+C`.
+**Stop**: `Ctrl+C`.
 
-Sans le backend, seuls l'accueil et la page à propos fonctionnent : la connexion et les espaces ont besoin de lui.
+Without the backend, only the home and about pages work: login and the teacher and student spaces need it.
 
-## Comment les deux projets se parlent
+## How the two projects communicate
 
-Le navigateur n'utilise que le port 3000. Next.js relaie `/login`, `/logout`, `/admin`, `/api` et `/assets` vers Spring Boot. Dans Docker, Nginx fait le même travail.
+The browser only uses port 3000. Next.js forwards `/login`, `/logout`, `/admin`, `/api` and `/assets` to Spring Boot. In Docker, Nginx does the same job.
 
-Si le backend est à une autre adresse :
+If the backend is at another address:
 
 ```powershell
 $env:BACKEND_URL = "http://localhost:9090"
 npm run dev
 ```
 
-## Vérifier avant de livrer
+## Check before delivering
 
 ```powershell
 npm run lint
@@ -50,12 +50,12 @@ npm run lint
 npm run build
 ```
 
-`npm run build` vérifie les types et crée le site statique dans `out`. C'est ce dossier que Nginx sert dans Docker. `npm start` ne s'utilise pas avec un export statique.
+`npm run build` checks the types and creates the static site in `out`. This is the folder that Nginx serves in Docker. `npm start` does not work with a static export.
 
-## En cas de problème
+## Troubleshooting
 
-| Problème | Solution |
+| Problem | Solution |
 |---|---|
-| Erreur 500 sur `/login` ou dans un espace | Le backend n'est pas démarré. |
-| `Port 3000 is in use` | Next.js choisit un autre port et l'affiche dans la console : ouvrir celui-là. |
-| Page qui reste ancienne après une mise à jour | `Ctrl+F5` dans le navigateur. |
+| Error 500 on `/login` or in a teacher or student space | The backend is not running. |
+| `Port 3000 is in use` | Next.js picks another port and shows it in the console: open that one. |
+| Page still showing the old version after an update | `Ctrl+F5` in the browser. |

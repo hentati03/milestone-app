@@ -1,5 +1,5 @@
-Composants copiés depuis [React Bits](https://reactbits.dev) (variante TypeScript + CSS), sans modification :
+Components copied from [React Bits](https://reactbits.dev) (TypeScript + CSS variant), without changes:
 
-- `Stepper` : les cinq étapes sur la page d'accueil ;
-- `ElasticSlider` : déclaration de l'avancement par l'étudiant ;
-- `CountUp` : pourcentage d'avancement.
+- `Stepper`: the five steps on the home page;
+- `ElasticSlider`: progress reporting by the student;
+- `CountUp`: progress percentage.

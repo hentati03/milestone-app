@@ -1,50 +1,50 @@
 # Milestone, backend
 
-Spring Boot 4.2 : règles métier, API REST, page de connexion et administration (Thymeleaf), base PostgreSQL.
+Spring Boot 4.2: business rules, REST API, login page and administration (Thymeleaf), PostgreSQL database.
 
-## Prérequis
+## Prerequisites
 
-- Java 21 ou plus (`java -version`)
+- Java 21 or later (`java -version`)
 - Maven 3.9 (`mvn -version`)
-- Docker Desktop démarré, pour la base de données et les tests
+- Docker Desktop running, for the database and the tests
 
-## Lancer en local
+## Run locally
 
-Toutes les commandes partent du dossier `backend`.
+Run all commands from the `backend` folder.
 
-**1. Démarrer la base** (PostgreSQL sur le port 15432)
+**1. Start the database** (PostgreSQL on port 15432)
 
 ```powershell
 docker compose -f ../docker-compose.dev.yml up -d --wait
 ```
 
-**2. Démarrer Spring Boot** avec les données de démonstration
+**2. Start Spring Boot** with the demo data
 
 ```powershell
 mvn spring-boot:run "-Dspring-boot.run.profiles=demo"
 ```
 
-Le backend est prêt quand la console affiche `Started MilestoneApplication`. Vérification : http://localhost:8081/actuator/health répond `UP`.
+The backend is ready when the console shows `Started MilestoneApplication`. To check: http://localhost:8081/actuator/health returns `UP`.
 
-**3. Ouvrir l'application** en lançant aussi le [frontend](../frontend/README.md), puis http://localhost:3000.
+**3. Open the application** by also starting the [frontend](../frontend/README.md), then go to http://localhost:3000.
 
-Le port 8081 seul suffit pour tester l'API et l'administration, mais l'accueil, les espaces de suivi et les photos viennent du frontend.
+Port 8081 alone is enough to test the API and the administration, but the home page, the teacher and student spaces and the photos come from the frontend.
 
-**Arrêter** : `Ctrl+C`, puis pour la base :
+**Stop**: `Ctrl+C`, then for the database:
 
 ```powershell
 docker compose -f ../docker-compose.dev.yml stop
 ```
 
-Les données sont conservées pour la prochaine fois.
+The data is kept for next time.
 
-### Depuis IntelliJ IDEA
+### From IntelliJ IDEA
 
-Ouvrir le dossier `backend`, démarrer la base (étape 1), puis lancer `MilestoneApplication` avec le profil actif `demo`.
+Open the `backend` folder, start the database (step 1), then run `MilestoneApplication` with the `demo` profile active.
 
-## Comptes de démonstration
+## Demo accounts
 
-Ils sont dans le [README principal](../README.md#comptes-de-démonstration). Ils ne sont créés que si la base est vide.
+They are listed in the [main README](../README.md#demo-accounts). They are only created if the database is empty.
 
 ## Tests
 
@@ -52,23 +52,23 @@ Ils sont dans le [README principal](../README.md#comptes-de-démonstration). Ils
 mvn test
 ```
 
-Docker doit être démarré. Les tests créent leur propre base temporaire : ils ne touchent pas à vos données.
+Docker must be running. The tests create their own temporary database and do not touch your data.
 
 ## Configuration
 
-Toutes les valeurs ont un défaut adapté au développement. Elles se changent par variable d'environnement.
+Every value has a default suited to development. Change them with environment variables.
 
-| Variable | Défaut | Rôle |
+| Variable | Default | Purpose |
 |---|---|---|
-| `PORT` | `8081` | Port du backend |
-| `DB_URL` | `jdbc:postgresql://localhost:15432/milestone` | Adresse de la base |
-| `DB_USER`, `DB_PASSWORD` | `milestone` | Accès à la base |
-| `MILESTONE_ADMIN_EMAIL`, `MILESTONE_ADMIN_PASSWORD` | vides | Premier administrateur, sans le profil `demo` |
+| `PORT` | `8081` | Backend port |
+| `DB_URL` | `jdbc:postgresql://localhost:15432/milestone` | Database address |
+| `DB_USER`, `DB_PASSWORD` | `milestone` | Database credentials |
+| `MILESTONE_ADMIN_EMAIL`, `MILESTONE_ADMIN_PASSWORD` | empty | First administrator, without the `demo` profile |
 
-## En cas de problème
+## Troubleshooting
 
 | Message | Solution |
 |---|---|
-| `Connection to localhost:15432 refused` | La base n'est pas démarrée : refaire l'étape 1. |
-| `Port 8081 was already in use` | Un autre programme utilise le port. Le fermer, ou définir `PORT` ici et `BACKEND_URL` côté frontend. |
-| `error during connect` ou `docker daemon` | Démarrer Docker Desktop. |
+| `Connection to localhost:15432 refused` | The database is not running: repeat step 1. |
+| `Port 8081 was already in use` | Another program is using the port. Close it, or set `PORT` here and `BACKEND_URL` on the frontend side. |
+| `error during connect` or `docker daemon` | Start Docker Desktop. |
